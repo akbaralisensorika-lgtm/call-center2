@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bank AI Maslahatchi</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5c4d'/><path d='M6 13 16 7l10 6v2H6zM8 16h3v7H8zm6.5 0h3v7h-3zM21 16h3v7h-3zM6 24h20v2H6z' fill='white'/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Yon panel -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M6 13 16 7l10 6v2H6zM8 16h3v7H8zm6.5 0h3v7h-3zM21 16h3v7h-3zM6 24h20v2H6z" fill="currentColor"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">BankMaslahatchi</div>
+          <div class="brand-sub">AI bank maslahatchisi</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-view="chat" role="tab">💬 AI Maslahatchi</button>
+        <button class="tab" data-view="calc" role="tab">🧮 Kalkulyator</button>
+        <button class="tab" data-view="phone" role="tab">📞 Call-markaz <span class="tab-badge" id="phoneBadge" hidden></span></button>
+      </nav>
+
+      <button class="btn-new" id="newChat">+ Yangi suhbat</button>
+
+      <div class="side-title">Suhbatlar tarixi</div>
+      <ul class="history" id="history"></ul>
+
+      <div class="side-note">
+        ⚠️ AI javoblari ma'lumot uchun. Aniq stavka va tariflarni bankingiz yoki
+        <a href="https://cbu.uz" target="_blank" rel="noopener">cbu.uz</a> orqali tekshiring.
+        Hech kimga karta, PIN yoki SMS-kodni bermang.
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+        <div class="topbar-title" id="topTitle">AI Maslahatchi</div>
+        <button class="call-btn" id="callBtn" title="AI maslahatchi bilan ovozli suhbat">
+          <svg viewBox="0 0 24 24" width="17" height="17"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+          <span>Qo'ng'iroq</span>
+        </button>
+        <div class="status" id="status"><span class="dot"></span> Onlayn</div>
+      </header>
+
+      <!-- CHAT -->
+      <section class="view active" id="view-chat">
+        <div class="messages" id="messages">
+          <div class="welcome" id="welcome">
+            <h1>Assalomu alaykum! 👋</h1>
+            <p>Men bank sohasi bo'yicha AI maslahatchiman. Kreditlar, depozitlar, kartalar, to'lov tizimlari,
+              Markaziy bank talablari, risk-menejment, AML/KYC va boshqa mavzularda savol bering.</p>
+            <button class="call-hero" id="callHeroBtn">📞 AI maslahatchiga qo'ng'iroq qilish <small>— ovozli suhbat</small></button>
+            <div class="suggestions" id="suggestions"></div>
+          </div>
+        </div>
+
+        <form class="composer" id="composer">
+          <button type="button" class="mic" id="micBtn" aria-label="Ovozli xabar yozish" title="Ovozli xabar">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z" fill="currentColor"/></svg>
+          </button>
+          <div class="rec-indicator" id="recIndicator" hidden>
+            <span class="rec-dot"></span> <span id="recTime">0:00</span>
+            <span class="rec-label">Gapiring… tugatish uchun ■ ni bosing</span>
+            <button type="button" class="rec-cancel" id="recCancel">Bekor qilish</button>
+          </div>
+          <textarea id="input" rows="1" placeholder="Bank sohasi bo'yicha savolingizni yozing yoki 🎤 ni bosing..." maxlength="8000"></textarea>
+          <button type="submit" id="sendBtn" aria-label="Yuborish">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 20 21 12 3 4v6l12 2-12 2z" fill="currentColor"/></svg>
+          </button>
+        </form>
+        <div class="composer-hint">🎤 — ovozli savol (javob ham ovozli keladi) · Enter — yuborish · Shift+Enter — yangi qator</div>
+      </section>
+
+      <!-- KALKULYATOR -->
+      <section class="view" id="view-calc">
+        <div class="calc-wrap">
+          <div class="calc-switch">
+            <button class="seg active" data-calc="loan">Kredit</button>
+            <button class="seg" data-calc="deposit">Depozit</button>
+          </div>
+
+          <div class="card calc-panel active" id="calc-loan">
+            <h2>Kredit kalkulyatori</h2>
+            <div class="grid">
+              <label>Kredit summasi (so'm)<input type="text" inputmode="numeric" id="lAmount" value="50 000 000" /></label>
+              <label>Yillik foiz stavkasi (%)<input type="number" step="0.1" id="lRate" value="24" /></label>
+              <label>Muddat (oy)<input type="number" id="lTerm" value="24" /></label>
+              <label>To'lov turi
+                <select id="lType">
+                  <option value="annuity">Annuitet (teng to'lov)</option>
+                  <option value="diff">Differensial (kamayib boruvchi)</option>
+                </select>
+              </label>
+            </div>
+            <div class="stats" id="loanStats"></div>
+            <details>
+              <summary>To'lov jadvali</summary>
+              <div class="table-wrap"><table id="loanTable"></table></div>
+            </details>
+            <button class="btn-ask" id="askLoan">🤖 Ushbu kredit haqida AI'dan so'rash</button>
+          </div>
+
+          <div class="card calc-panel" id="calc-deposit">
+            <h2>Depozit kalkulyatori</h2>
+            <div class="grid">
+              <label>Boshlang'ich summa (so'm)<input type="text" inputmode="numeric" id="dAmount" value="20 000 000" /></label>
+              <label>Yillik foiz stavkasi (%)<input type="number" step="0.1" id="dRate" value="20" /></label>
+              <label>Muddat (oy)<input type="number" id="dTerm" value="12" /></label>
+              <label>Har oy to'ldirish (so'm)<input type="text" inputmode="numeric" id="dTopup" value="0" /></label>
+              <label>Foiz hisoblanishi
+                <select id="dCap">
+                  <option value="1">Har oy kapitalizatsiya</option>
+                  <option value="0">Kapitalizatsiyasiz (oddiy foiz)</option>
+                </select>
+              </label>
+            </div>
+            <div class="stats" id="depStats"></div>
+            <button class="btn-ask" id="askDep">🤖 Ushbu depozit haqida AI'dan so'rash</button>
+          </div>
+          <p class="calc-note">Hisob-kitob taxminiy. Haqiqiy shartlar (komissiya, sug'urta, soliq) bankka qarab farq qiladi.</p>
+        </div>
+      </section>
+      <!-- CALL-MARKAZ -->
+      <section class="view" id="view-phone">
+        <div class="calc-wrap phone-wrap">
+          <div class="phone-grid">
+            <div class="card">
+              <div class="card-k">SIP provayder</div>
+              <div class="reg-state" id="regState">—</div>
+              <div class="mono" id="regAor"></div>
+              <div class="reg-error" id="regError" hidden></div>
+            </div>
+            <div class="card">
+              <div class="card-k">Lokal tarmoq (Wi-Fi) raqami</div>
+              <div class="reg-state ok" id="localState">—</div>
+              <div class="mono" id="localUri"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>📲 AI operatorga qanday qo'ng'iroq qilinadi</h2>
+            <ol class="howto">
+              <li>Telefon yoki kompyuterga bepul <b>Linphone</b> ilovasini o'rnating (App Store / Google Play / linphone.org).</li>
+              <li>Linphone'da <b>o'zingizning</b> bepul SIP hisobingiz bilan kiring (operator hisobidan boshqa bo'lishi kerak).</li>
+              <li>Ushbu manzilga qo'ng'iroq qiling: <code class="mono" id="dialAor">—</code></li>
+              <li>Yoki shu Wi-Fi tarmog'ida bo'lsangiz, hisobsiz ham: <code class="mono" id="dialLocal">—</code></li>
+            </ol>
+            <p class="calc-note">Linphone sozlamalarida <b>Media encryption: None</b> bo'lishi va <b>PCMU/PCMA</b> kodeklari yoqilgan bo'lishi kerak.</p>
+          </div>
+
+          <h3 class="sect">Faol qo'ng'iroqlar</h3>
+          <div id="activeCalls"><div class="empty">Hozir faol qo'ng'iroq yo'q</div></div>
+
+          <h3 class="sect">Oxirgi qo'ng'iroqlar</h3>
+          <div id="recentCalls"><div class="empty">Hali qo'ng'iroq bo'lmagan</div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- OVOZLI QO'NG'IROQ OYNASI -->
+  <div class="call-overlay" id="callOverlay" hidden role="dialog" aria-modal="true" aria-label="AI maslahatchi bilan qo'ng'iroq">
+    <div class="call-box">
+      <div class="call-top">
+        <div class="call-name">BankMaslahatchi</div>
+        <div class="call-sub">AI bank maslahatchisi · <span id="callTimer">00:00</span></div>
+      </div>
+      <div class="orb-wrap">
+        <div class="orb" id="callOrb" data-state="connecting">
+          <div class="orb-ring"></div>
+          <div class="orb-core">🏦</div>
+        </div>
+      </div>
+      <div class="call-state" id="callState">Ulanmoqda…</div>
+      <div class="captions" id="callCaptions" aria-live="polite"></div>
+      <div class="call-actions">
+        <button class="cbtn" id="callMute" title="Mikrofonni o'chirish/yoqish" aria-label="Mikrofon">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z" fill="currentColor"/></svg>
+        </button>
+        <button class="cbtn end" id="callEnd" title="Qo'ng'iroqni tugatish" aria-label="Qo'ng'iroqni tugatish">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85a1 1 0 0 1-1.41-.02L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.47a1 1 0 0 1-1.41.02 11.3 11.3 0 0 0-2.67-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="call-hint">Gapiring — gapingiz tugagach AI javob beradi. Uning gapini bo'lishingiz ham mumkin.<br>🎧 Quloqchin bilan sifat yaxshiroq bo'ladi.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

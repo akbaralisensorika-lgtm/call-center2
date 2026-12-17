@@ -1,0 +1,16 @@
+{
+  "name": "bank-ai-maslahatchi",
+  "version": "1.1.0",
+  "description": "Bank sohasi uchun AI maslahatchi web ilovasi (Gemini + ElevenLabs) va AI call-markaz operatori",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "netlify:dev": "npx -y netlify-cli dev",
+    "netlify:login": "npx -y netlify-cli login",
+    "deploy:preview": "npx -y netlify-cli deploy",
+    "deploy": "npx -y netlify-cli deploy --prod"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
